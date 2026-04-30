@@ -4,7 +4,18 @@ Installable tools for downloading, filtering, and converting USPTO patent applic
 
 ## Setup
 
-Use the `patent-analysis` conda environment.
+Create and use the `patent-analysis` conda environment.
+
+```bash
+conda create -n patent-analysis python=3.12 -y
+conda run -n patent-analysis python -m pip install -U pip
+```
+
+If you already have the environment, activate it with:
+
+```bash
+conda activate patent-analysis
+```
 
 ```bash
 conda run -n patent-analysis python -m pip install -e .
