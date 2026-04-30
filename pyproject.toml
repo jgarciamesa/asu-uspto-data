@@ -1,0 +1,26 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "asu-uspto-data"
+version = "1.0.0"
+description = "Download, filter, and package USPTO ASU patent data"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+  "xmltodict>=0.13",
+  "rapidfuzz>=3.0",
+]
+
+[project.scripts]
+asu-uspto-data = "asu_uspto_data.cli:main"
+
+[tool.setuptools]
+package-dir = {"" = "."}
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["asu_uspto_data*", "app_xmlparser*", "ptgr_xmlparser*"]
+exclude = ["tests*"]
+
